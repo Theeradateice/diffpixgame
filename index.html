@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>DIFFPIX – Spot It Fast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ========== SCREENS ========== -->
+<div id="screen-menu" class="screen active">
+  <div class="menu-bg">
+    <div class="bg-orb orb1"></div>
+    <div class="bg-orb orb2"></div>
+    <div class="bg-orb orb3"></div>
+  </div>
+  <div class="menu-content">
+    <div class="logo-wrap">
+      <svg class="logo-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="32" height="32" rx="6" fill="#FF6B35" opacity="0.9"/>
+        <rect x="44" y="4" width="32" height="32" rx="6" fill="#FF6B35" opacity="0.4"/>
+        <rect x="4" y="44" width="32" height="32" rx="6" fill="#FF6B35" opacity="0.4"/>
+        <rect x="44" y="44" width="32" height="32" rx="6" fill="#FF6B35" opacity="0.9"/>
+        <circle cx="20" cy="20" r="6" fill="white"/>
+        <circle cx="60" cy="20" r="6" fill="white" opacity="0.3"/>
+        <circle cx="20" cy="60" r="6" fill="white" opacity="0.3"/>
+        <circle cx="60" cy="60" r="6" fill="white"/>
+        <line x1="38" y1="40" x2="42" y2="40" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <h1 class="logo-text">DIFFPIX</h1>
+      <p class="logo-sub">Spot the Difference</p>
+    </div>
+
+    <div class="menu-stats">
+      <div class="stat-card">
+        <span class="stat-val" id="menu-best">0</span>
+        <span class="stat-label">Best Score</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card">
+        <span class="stat-val" id="menu-rounds">0</span>
+        <span class="stat-label">Rounds</span>
+      </div>
+    </div>
+
+    <div class="menu-buttons">
+      <button class="btn-primary" id="btn-play">
+        <svg viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>
+        PLAY
+      </button>
+      <button class="btn-secondary" id="btn-how">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 17v-5M12 7h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        HOW TO PLAY
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- HOW TO PLAY OVERLAY -->
+<div id="overlay-how" class="overlay hidden">
+  <div class="modal">
+    <button class="modal-close" id="btn-close-how">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </button>
+    <h2 class="modal-title">How to Play</h2>
+    <div class="how-list">
+      <div class="how-item">
+        <div class="how-num">1</div>
+        <p>Two images appear — they look the same but <strong>have hidden differences</strong></p>
+      </div>
+      <div class="how-item">
+        <div class="how-num">2</div>
+        <p>Tap or click the spot where you see a difference on <strong>either image</strong></p>
+      </div>
+      <div class="how-item">
+        <div class="how-num">3</div>
+        <p>Find all differences before <strong>time runs out</strong></p>
+      </div>
+      <div class="how-item">
+        <div class="how-num">4</div>
+        <p>Wrong click = <strong>−5 sec penalty</strong>. Use hints wisely!</p>
+      </div>
+    </div>
+    <button class="btn-primary" id="btn-close-how2">GOT IT</button>
+  </div>
+</div>
+
+<!-- GAME SCREEN -->
+<div id="screen-game" class="screen hidden">
+  <div class="game-header">
+    <button class="hdr-btn" id="btn-pause">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/></svg>
+    </button>
+    <div class="hdr-info">
+      <div class="hdr-score">
+        <span class="hdr-label">SCORE</span>
+        <span class="hdr-val" id="score-val">0</span>
+      </div>
+      <div class="timer-wrap">
+        <svg class="timer-ring" viewBox="0 0 48 48">
+          <circle class="timer-bg" cx="24" cy="24" r="20"/>
+          <circle class="timer-fill" id="timer-circle" cx="24" cy="24" r="20"/>
+        </svg>
+        <span class="timer-text" id="timer-val">30</span>
+      </div>
+      <div class="hdr-level">
+        <span class="hdr-label">LEVEL</span>
+        <span class="hdr-val" id="level-val">1</span>
+      </div>
+    </div>
+    <button class="hdr-btn" id="btn-hint">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M9 21h6M12 17v-6M9.09 9a3 3 0 1 1 5.83 1c-.42 1-.83 1.5-1.83 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="hint-count" id="hint-count">3</span>
+    </button>
+  </div>
+
+  <div class="diff-progress" id="diff-progress-bar">
+    <span id="diff-found">0</span> / <span id="diff-total">5</span> found
+    <div class="diff-dots" id="diff-dots"></div>
+  </div>
+
+  <div class="canvas-area">
+    <div class="canvas-wrapper" id="canvas-left-wrap">
+      <canvas id="canvas-left"></canvas>
+      <div class="canvas-label">A</div>
+    </div>
+    <div class="canvas-divider">
+      <svg viewBox="0 0 20 100" fill="none" preserveAspectRatio="none">
+        <line x1="10" y1="0" x2="10" y2="100" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="4 4"/>
+      </svg>
+    </div>
+    <div class="canvas-wrapper" id="canvas-right-wrap">
+      <canvas id="canvas-right"></canvas>
+      <div class="canvas-label">B</div>
+    </div>
+  </div>
+
+  <div class="found-feedback hidden" id="found-feedback">✓ FOUND!</div>
+  <div class="miss-feedback hidden" id="miss-feedback">✗ WRONG</div>
+</div>
+
+<!-- PAUSE OVERLAY -->
+<div id="overlay-pause" class="overlay hidden">
+  <div class="modal">
+    <h2 class="modal-title">PAUSED</h2>
+    <div class="pause-score">Score: <strong id="pause-score-val">0</strong></div>
+    <div class="modal-buttons">
+      <button class="btn-primary" id="btn-resume">RESUME</button>
+      <button class="btn-ghost" id="btn-quit">QUIT</button>
+    </div>
+  </div>
+</div>
+
+<!-- ROUND CLEAR OVERLAY -->
+<div id="overlay-clear" class="overlay hidden">
+  <div class="modal modal-clear">
+    <div class="clear-star">
+      <svg viewBox="0 0 60 60" fill="none"><polygon points="30,4 36,22 55,22 40,34 46,52 30,41 14,52 20,34 5,22 24,22" fill="#FFD700" stroke="#FFA500" stroke-width="1.5"/></svg>
+    </div>
+    <h2 class="modal-title">ROUND CLEAR!</h2>
+    <div class="clear-stats">
+      <div class="cstat"><span class="cstat-v" id="clear-time">0s</span><span class="cstat-l">Time Left</span></div>
+      <div class="cstat"><span class="cstat-v" id="clear-bonus">+0</span><span class="cstat-l">Time Bonus</span></div>
+      <div class="cstat"><span class="cstat-v" id="clear-score">0</span><span class="cstat-l">Score</span></div>
+    </div>
+    <button class="btn-primary" id="btn-next">NEXT ROUND →</button>
+  </div>
+</div>
+
+<!-- GAME OVER OVERLAY -->
+<div id="overlay-gameover" class="overlay hidden">
+  <div class="modal">
+    <div class="over-icon">
+      <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="26" stroke="#FF4444" stroke-width="3"/><path d="M20 20l20 20M40 20L20 40" stroke="#FF4444" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+    <h2 class="modal-title">TIMES UP</h2>
+    <div class="over-score">Final Score</div>
+    <div class="over-score-val" id="over-score-val">0</div>
+    <div class="over-best hidden" id="over-best-wrap">🎉 New Best!</div>
+    <div class="modal-buttons">
+      <button class="btn-primary" id="btn-retry">PLAY AGAIN</button>
+      <button class="btn-ghost" id="btn-menu">MENU</button>
+    </div>
+  </div>
+</div>
+
+<!-- Poki SDK -->
+<script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>
+<!-- Y8 SDK (loaded async, won't break if absent) -->
+<script>
+  (function() {
+    try {
+      var s = document.createElement('script');
+      s.src = 'https://cdn.y8.com/api/sdk.js';
+      s.async = true;
+      document.head.appendChild(s);
+    } catch(e) {}
+  })();
+</script>
+
+<script src="js/sdk.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
